@@ -1,0 +1,333 @@
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --secondary: #0284c7;
+    --accent: #38bdf8;
+    --danger: #e11d48;
+    --bg-light: #ccfbf1;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
+    --white: #ffffff;
+    --border: rgba(203, 213, 225, 0.7);
+    --shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.1), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   BACKGROUND UTAMA (GRADASI + POLA MEDIS)
+========================================= */
+body {
+    color: var(--text-dark);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Lapisan 1: Pola titik halus | Lapisan 2: Cahaya sudut | Lapisan 3: Gradasi dasar */
+    background-color: #f0fdfa;
+    background-image: 
+        radial-gradient(rgba(13, 148, 136, 0.14) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.18), transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(20, 184, 166, 0.18), transparent 45%),
+        linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 50%, #f0fdfa 100%);
+    background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
+}
+
+/* =========================================
+   NAVIGASI (EFEK GLASSMORPHISM)
+========================================= */
+header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+}
+
+/* =========================================
+   KONTAINER UTAMA & HERO BANNER
+========================================= */
+main {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 2.2rem auto;
+    padding: 0 1.5rem;
+}
+
+.hero {
+    background: 
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.22), transparent 50%),
+        linear-gradient(125deg, #0f766e 0%, #0d9488 45%, #0369a1 100%);
+    color: var(--white);
+    padding: 3.8rem 2.8rem;
+    border-radius: 16px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 20px 35px -10px rgba(13, 148, 136, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    max-width: 680px;
+    margin-bottom: 1.8rem;
+    opacity: 0.95;
+}
+
+.page-header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 2rem;
+    border-radius: 14px;
+    border-left: 6px solid var(--primary);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.page-header h1 {
+    color: var(--primary-dark);
+    font-size: 1.85rem;
+    margin-bottom: 0.4rem;
+}
+
+.page-header p {
+    color: var(--text-muted);
+}
+
+/* =========================================
+   TOMBOL (BUTTONS)
+========================================= */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary-dark);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+/* =========================================
+   GRID & KARTU (CARDS)
+========================================= */
+.section-title {
+    font-size: 1.45rem;
+    margin-bottom: 1.2rem;
+    color: var(--text-dark);
+    border-bottom: 2px solid rgba(13, 148, 136, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 1.6rem;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 30px -8px rgba(13, 148, 136, 0.18);
+}
+
+.card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 0.6rem;
+}
+
+.stat-card {
+    text-align: center;
+    border-top: 4px solid var(--secondary);
+}
+
+.stat-number {
+    font-size: 2.1rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.28rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 20px;
+    background-color: var(--bg-light);
+    color: var(--primary-dark);
+    margin-bottom: 0.8rem;
+}
+
+.badge-danger {
+    background-color: #ffe4e6;
+    color: var(--danger);
+}
+
+/* =========================================
+   TABEL INFORMASI
+========================================= */
+.table-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: linear-gradient(135deg, var(--primary-dark), var(--secondary));
+    color: var(--white);
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: rgba(204, 251, 241, 0.35);
+}
+
+.alert-box {
+    background: rgba(255, 228, 230, 0.9);
+    border: 1px solid #fecdd3;
+    border-left: 6px solid var(--danger);
+    padding: 1.2rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.info-list {
+    margin-left: 1.2rem;
+    color: var(--text-dark);
+}
+
+.info-list li {
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 1.6rem;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
